@@ -302,51 +302,225 @@ time {
   top: 0;
   left: 0;
   z-index: 85;
-  border-radius: 50%;
   opacity: 0;
   pointer-events: none;
 }
 
-/* titik cahaya di tengah, cincin bidik dengan empat tanda arah */
+/* titik berlian di tengah, dipotong tajam lalu diberi cahaya */
 .cursor {
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
   background: #fff6e2;
-  box-shadow: 0 0 8px 2px rgba(255, 236, 200, 0.75), 0 0 22px 6px rgba(217, 194, 154, 0.25);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  filter: drop-shadow(0 0 4px rgba(255, 236, 200, 0.9));
 }
 
 .cursor-ring {
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
+  --w: 54px;
+  --h: 54px;
+  --arm: 9px;
+  width: 0;
+  height: 0;
   transition: opacity 0.4s;
 }
 
-.cursor-ring svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+/* bidikan senapan saat bebas: cincin luar berpanah berputar terus, cincin putus-putus di dalam berputar berlawanan, benang silang diam */
+.cursor-ring__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: scale 0.35s cubic-bezier(0.2, 0.9, 0.1, 1), opacity 0.25s;
+}
+
+.cursor-ring__frame svg {
+  position: absolute;
+  top: -27px;
+  left: -27px;
+  width: 54px;
+  max-width: none;
+  height: 54px;
   overflow: visible;
   fill: none;
-  stroke: rgba(217, 194, 154, 0.8);
+  stroke-linecap: round;
+}
+
+.cursor-ring__outer {
+  animation: spin 6s linear infinite;
+}
+
+.cursor-ring__outer circle {
+  stroke: rgba(217, 194, 154, 0.75);
   stroke-width: 1;
-  transition: scale 0.6s var(--ease);
-  animation: spin 14s linear infinite;
 }
 
-.cursor-ring .ticks {
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-  transition: transform 0.6s var(--ease);
+.cursor-ring__arrows {
+  fill: #e6d2ad;
 }
 
-.cursor-ring.is-big svg {
-  scale: 1.55;
+.cursor-ring__ticks {
+  stroke: rgba(217, 194, 154, 0.6);
+  stroke-width: 1;
 }
 
-.cursor-ring.is-big .ticks {
-  transform: rotate(45deg);
+.cursor-ring__inner {
+  animation: spin 9s linear infinite reverse;
+}
+
+.cursor-ring__inner circle {
+  stroke: rgba(217, 194, 154, 0.5);
+  stroke-width: 0.8;
+  stroke-dasharray: 3.5 2.2;
+}
+
+.cursor-ring__cross path {
+  stroke: rgba(255, 244, 222, 0.85);
+  stroke-width: 1;
+}
+
+/* saat mengunci: siku memeluk tepi elemen dan mata panah menunjuk ke tengah tiap sisi; saat bebas tersembunyi seukuran bidikan */
+.cursor-ring__lock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  rotate: 45deg;
+  transition: rotate 0.32s cubic-bezier(0.2, 0.9, 0.1, 1), opacity 0.2s, scale 0.12s ease-out;
+}
+
+.cursor-ring__lock i,
+.cursor-ring__lock b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: translate 0.32s cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+
+.cursor-ring__lock i {
+  width: var(--arm);
+  height: var(--arm);
+  border: 0 solid var(--sun);
+}
+
+.cursor-ring__lock i:nth-child(1) {
+  border-width: 1.7px 0 0 1.7px;
+  translate: calc(var(--w) / -2) calc(var(--h) / -2);
+}
+
+.cursor-ring__lock i:nth-child(2) {
+  border-width: 1.7px 1.7px 0 0;
+  translate: calc(var(--w) / 2 - var(--arm)) calc(var(--h) / -2);
+}
+
+.cursor-ring__lock i:nth-child(3) {
+  border-width: 0 0 1.7px 1.7px;
+  translate: calc(var(--w) / -2) calc(var(--h) / 2 - var(--arm));
+}
+
+.cursor-ring__lock i:nth-child(4) {
+  border-width: 0 1.7px 1.7px 0;
+  translate: calc(var(--w) / 2 - var(--arm)) calc(var(--h) / 2 - var(--arm));
+}
+
+/* mata panah lancip: segitiga menunjuk ke bawah, diputar ke tiap sisi supaya selalu menunjuk elemennya */
+.cursor-ring__lock b {
+  width: 8px;
+  height: 7px;
+  margin: -3.5px 0 0 -4px;
+  background: var(--sun);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.cursor-ring__lock b:nth-of-type(1) {
+  translate: 0 calc(var(--h) / -2 - 9px);
+}
+
+.cursor-ring__lock b:nth-of-type(2) {
+  translate: calc(var(--w) / 2 + 9px) 0;
+  rotate: 90deg;
+}
+
+.cursor-ring__lock b:nth-of-type(3) {
+  translate: 0 calc(var(--h) / 2 + 9px);
+  rotate: 180deg;
+}
+
+.cursor-ring__lock b:nth-of-type(4) {
+  translate: calc(var(--w) / -2 - 9px) 0;
+  rotate: -90deg;
+}
+
+.cursor-ring.is-locked .cursor-ring__frame {
+  opacity: 0;
+  scale: 0.4;
+}
+
+.cursor-ring.is-locked .cursor-ring__lock {
+  opacity: 1;
+  rotate: 0deg;
+}
+
+/* selama terkunci: mata panah berdenyut maju ke arah elemen, garis pindai menyapu dari atas ke bawah */
+/* properti dipisah: shorthand tanpa nama animasi diringkas minifier jadi animation: none */
+.cursor-ring.is-locked .cursor-ring__lock b {
+  animation-duration: 0.9s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.cursor-ring.is-locked .cursor-ring__lock b:nth-of-type(1) {
+  animation-name: cursor-aim-top;
+}
+
+.cursor-ring.is-locked .cursor-ring__lock b:nth-of-type(2) {
+  animation-name: cursor-aim-right;
+}
+
+.cursor-ring.is-locked .cursor-ring__lock b:nth-of-type(3) {
+  animation-name: cursor-aim-bottom;
+}
+
+.cursor-ring.is-locked .cursor-ring__lock b:nth-of-type(4) {
+  animation-name: cursor-aim-left;
+}
+
+@keyframes cursor-aim-top { 50% { translate: 0 calc(var(--h) / -2 - 3px); } }
+@keyframes cursor-aim-right { 50% { translate: calc(var(--w) / 2 + 3px) 0; } }
+@keyframes cursor-aim-bottom { 50% { translate: 0 calc(var(--h) / 2 + 3px); } }
+@keyframes cursor-aim-left { 50% { translate: calc(var(--w) / -2 - 3px) 0; } }
+
+.cursor-ring__lock em {
+  position: absolute;
+  top: 0;
+  left: calc(var(--w) / -2 + 4px);
+  width: calc(var(--w) - 8px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 222, 0.75), transparent);
+  opacity: 0;
+}
+
+.cursor-ring.is-locked .cursor-ring__lock em {
+  animation: cursor-scan 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes cursor-scan {
+  0% { translate: 0 calc(var(--h) / -2 + 3px); opacity: 0; }
+  15%, 85% { opacity: 0.9; }
+  100% { translate: 0 calc(var(--h) / 2 - 3px); opacity: 0; }
+}
+
+/* dekat elemen yang terlalu besar untuk dikunci: bidikan sedikit membesar */
+.cursor-ring.is-near .cursor-ring__frame {
+  scale: 1.2;
+}
+
+/* hentakan saat diklik */
+.cursor-ring.is-pressed .cursor-ring__frame {
+  scale: 0.8;
+}
+
+.cursor-ring.is-pressed .cursor-ring__lock {
+  scale: 0.9;
 }
 
 .cursor-trail {
