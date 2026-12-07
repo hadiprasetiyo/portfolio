@@ -73,7 +73,9 @@
     "stack": "Stack"
   },
   "certification": {
-    "viewCredential": "View credential"
+    "title": "Credentials, <em>sealed</em>",
+    "issuedBy": "Issued by",
+    "verify": "Verify"
   },
   "cv": {
     "title": "Curriculum vitae",
