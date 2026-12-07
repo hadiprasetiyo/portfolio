@@ -1,6 +1,5 @@
 ---
 import portrait from '../../assets/portrait.webp';
-import constellation from '../../components/horizon/constellation.svg?raw';
 import signature from '../../components/horizon/signature.svg?raw';
 import ContactForm from '../../components/ContactForm.astro';
 import Base from '../../layouts/Base.astro';
@@ -461,24 +460,23 @@ const title = profile ? `${fullName} · ${headline}` : 'Portfolio';
   </section>
 
   <section class="wrap contact" id="contact" aria-labelledby="contact-heading">
-    <Fragment set:html={constellation} />
-    <svg class="contact__orbit" viewBox="0 0 1000 320" aria-hidden="true">
-      <ellipse cx="500" cy="160" rx="480" ry="120"></ellipse>
-      <circle r="4"><animateMotion dur="18s" repeatCount="indefinite" path="M20 160a480 120 0 1 0 960 0a480 120 0 1 0-960 0"></animateMotion></circle>
-    </svg>
-    <p class="label chapter" data-reveal><span>No. 05</span><i aria-hidden="true"></i>{dictionary.contactSection.chapter}</p>
-    <h2 id="contact-heading" data-split style="margin-top:26px" set:html={dictionary.contactSection.title} />
-    {profile?.public_email && <a class="contact__email" href={`mailto:${profile.public_email}`} data-reveal>{profile.public_email}</a>}
-    <a class="cta" href="#contact-form"><span set:html={dictionary.contactSection.cta} /></a>
-    <div class="contact__form" id="contact-form">
-      <p class="contact__intro">{dictionary.contact.intro}</p>
-      <ContactForm lang={lang} />
+    <div class="contact__lead">
+      <p class="label chapter" data-reveal><span>No. 05</span><i aria-hidden="true"></i>{dictionary.contactSection.chapter}</p>
+      <h2 class="section-title" id="contact-heading" data-split style="margin-top:18px" set:html={dictionary.contactSection.title} />
+      <p class="contact__intro" data-reveal>{dictionary.contact.intro}</p>
+      <ol class="contact__steps" data-reveal>
+        {dictionary.contactSection.steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <ul class="contact__channels" role="list">
+        {profile?.public_email && <li><a href={`mailto:${profile.public_email}`}>{profile.public_email}</a></li>}
+        {profile?.github_url && <li><a href={profile.github_url} rel="noopener noreferrer">GitHub</a></li>}
+        {profile?.linkedin_url && <li><a href={profile.linkedin_url} rel="noopener noreferrer">LinkedIn</a></li>}
+        <li><a href={`/${lang}/cv`}>{dictionary.nav.cv}</a></li>
+      </ul>
     </div>
-    <nav class="contact__links" aria-label={dictionary.contactSection.elsewhere}>
-      {profile?.github_url && <a class="link" href={profile.github_url} rel="noopener noreferrer">GitHub</a>}
-      {profile?.linkedin_url && <a class="link" href={profile.linkedin_url} rel="noopener noreferrer">LinkedIn</a>}
-      <a class="link" href={`/${lang}/cv`}>{dictionary.nav.cv}</a>
-    </nav>
+    <div class="contact__desk" id="contact-form">
+      <ContactForm lang={lang} name={fullName} email={profile?.public_email ?? ''} city={city} />
+    </div>
   </section>
 
   <script type="application/json" id="home-data" set:html={JSON.stringify(homeData).replace(/</g, '\u003c')} />
@@ -519,24 +517,6 @@ const title = profile ? `${fullName} · ${headline}` : 'Portfolio';
     line-height: 1.12;
   }
 
-  .contact__form {
-    position: relative;
-    width: min(100%, 36rem);
-    margin-top: 60px;
-    text-align: left;
-  }
-
-  .contact__intro {
-    margin-bottom: var(--space-6);
-    color: var(--muted);
-  }
-
-  .contact__links {
-    position: relative;
-    display: flex;
-    gap: 26px;
-    margin-top: 60px;
-  }
 
   @media (max-width: 900px) {
     .certification {

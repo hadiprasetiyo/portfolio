@@ -87,11 +87,11 @@
     "empty": "CV sedang diperbarui. Silakan cek lagi nanti, atau hubungi saya untuk salinannya."
   },
   "contact": {
-    "intro": "Punya lowongan atau proyek? Kirim pesan, saya akan membalas lewat email.",
+    "intro": "Punya lowongan atau proyek? Buka amplopnya, tulis pesanmu, dan saya akan membalas ke email kamu.",
     "name": "Nama",
     "email": "Email",
     "message": "Pesan",
-    "send": "Kirim pesan",
+    "send": "Kirim email",
     "sending": "Mengirim",
     "sent": "Pesan terkirim. Biasanya saya membalas dalam dua hari.",
     "failed": "Pesan belum terkirim. Periksa koneksi lalu coba lagi.",
@@ -101,7 +101,19 @@
       "email": "Isi alamat email yang valid.",
       "message": "Tulis pesan (maksimal 2000 karakter).",
       "captcha": "Selesaikan verifikasi lalu coba lagi."
-    }
+    },
+    "namePlaceholder": "Nama kamu",
+    "emailPlaceholder": "email@kamu.com",
+    "messagePlaceholder": "Saya ingin bicara tentang…",
+    "newMessage": "Pesan baru",
+    "to": "Kepada",
+    "greeting": "Halo Hadi,",
+    "closing": "Salam hangat,",
+    "open": "Buka amplop & tulis pesan",
+    "sentLabel": "Terkirim",
+    "sentTitle": "Suratmu sedang terbang",
+    "sentBody": "Terima kasih, {name}. Saya akan membalas ke {email}, biasanya dalam dua hari.",
+    "again": "Tulis surat lain"
   },
   "footer": {
     "builtWith": "Dibangun dengan Astro dan Cloudflare Workers."
@@ -144,9 +156,12 @@
   },
   "contactSection": {
     "chapter": "Kontak",
-    "title": "Mari <em>bicara</em>",
-    "cta": "Kirim<br>pesan",
-    "elsewhere": "Tautan lain"
+    "title": "Kirim <em>email</em>",
+    "steps": [
+      "Buka amplop, lalu tulis pesanmu",
+      "Klik kirim, pesanmu langsung sampai ke saya",
+      "Saya balas ke email kamu, biasanya dalam dua hari"
+    ]
   },
   "sound": {
     "label": "Suara",
