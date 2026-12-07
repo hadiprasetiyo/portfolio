@@ -737,30 +737,146 @@
   pointer-events: none;
 }
 
+/* anotasi bersiku seperti di hero: jangkar di tepi kanan atas bola, garis naik serong lalu mendatar di bawah teks.
+   skalanya dibalik dari skala planet supaya teks tetap berukuran sama */
 .orrery__label {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  white-space: nowrap;
+  position: absolute;
+  top: calc(var(--size) * 0.146);
+  left: calc(50% + var(--size) * 0.354);
+  width: 0;
+  height: 0;
+  scale: calc(1 / var(--s, 1));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.orrery__planet.is-flipped .orrery__label {
+  left: calc(50% - var(--size) * 0.354);
+}
+
+/* garis serong dari jangkar, diawali titik emas kecil */
+.orrery__label::before,
+.orrery__label::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.orrery__label::before {
+  width: 68px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--sun), var(--gold));
+  transform-origin: 0 50%;
+  rotate: -45deg;
+  scale: 0 1;
+  transition: scale 0.3s var(--ease);
+}
+
+.orrery__planet.is-flipped .orrery__label::before {
+  rotate: -135deg;
+}
+
+.orrery__label::after {
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: var(--sun);
   opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition: opacity 0.3s;
+}
+
+.orrery__note {
+  position: absolute;
+  bottom: 48px;
+  left: 48px;
+  display: grid;
+  gap: 6px;
+  padding: 0 4px 10px 0;
+  white-space: nowrap;
+}
+
+.orrery__planet.is-flipped .orrery__note {
+  right: 48px;
+  left: auto;
+  justify-items: end;
+  padding: 0 0 10px 4px;
+}
+
+/* garis mendatar sepanjang tetap di bawah teks, tumbuh dari ujung garis serong */
+.orrery__note::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(217, 194, 154, 0.15));
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 0.3s var(--ease);
+}
+
+.orrery__planet.is-flipped .orrery__note::after {
+  right: 0;
+  left: auto;
+  background: linear-gradient(270deg, var(--gold), rgba(217, 194, 154, 0.15));
+  transform-origin: right;
+}
+
+.orrery__note > * {
+  opacity: 0;
+  translate: 0 6px;
+  transition: opacity 0.3s var(--ease), translate 0.3s var(--ease);
 }
 
 .orrery__label .label {
   color: var(--gold);
 }
 
+/* judul panjang turun baris supaya anotasi tidak melebar sampai ke panel teks di kiri */
 .orrery__title {
-  font: 400 22px/1.1 var(--font-serif);
+  width: max-content;
+  max-width: 11em;
+  font: 400 24px/1.1 var(--font-serif);
+  white-space: normal;
+  text-wrap: balance;
   text-shadow: 0 0 14px rgba(7, 7, 10, 0.95), 0 0 4px rgba(7, 7, 10, 0.9);
 }
 
-.orrery__planet.is-active .orrery__label,
-.orrery__planet:hover .orrery__label,
-.orrery__planet:focus-visible .orrery__label {
+.orrery__planet.is-flipped .orrery__title {
+  text-align: right;
+}
+
+/* planet aktif: titik, garis serong, garis mendatar, lalu teks, berurutan setelah planet hampir tiba di depan */
+.orrery__planet:is(.is-active, :hover, :focus-visible) .orrery__label::after {
   opacity: 1;
-  transform: none;
+  transition: opacity 0.4s 0.6s;
+}
+
+.orrery__planet:is(.is-active, :hover, :focus-visible) .orrery__label::before {
+  scale: 1;
+  transition: scale 0.5s var(--ease) 0.7s;
+}
+
+.orrery__planet:is(.is-active, :hover, :focus-visible) .orrery__note::after {
+  scale: 1;
+  transition: scale 0.9s var(--ease) 1s;
+}
+
+.orrery__planet:is(.is-active, :hover, :focus-visible) .orrery__note > * {
+  opacity: 1;
+  translate: 0;
+  transition: opacity 0.8s var(--ease) 1.2s, translate 0.8s var(--ease) 1.2s;
+}
+
+/* sorotan planet lain langsung tampil, tanpa menunggu */
+.orrery__planet:is(:hover, :focus-visible):not(.is-active) .orrery__label::before,
+.orrery__planet:is(:hover, :focus-visible):not(.is-active) .orrery__label::after,
+.orrery__planet:is(:hover, :focus-visible):not(.is-active) .orrery__note::after,
+.orrery__planet:is(:hover, :focus-visible):not(.is-active) .orrery__note > * {
+  transition-delay: 0s;
 }
 
 .orrery__hint {
@@ -1406,23 +1522,60 @@
   border-bottom: 1px solid var(--line);
 }
 
+.phases__defs {
+  position: absolute;
+}
+
 .phase svg {
+  position: relative;
+  z-index: 1;
   width: 72px;
   height: 72px;
   overflow: visible;
 }
 
+/* jalur bertitik dari bulan ini ke bulan berikutnya, tergambar saat barisnya muncul */
+.phase:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 120px;
+  left: 35.5px;
+  width: 1px;
+  height: calc(100% - 88px);
+  background: repeating-linear-gradient(to bottom, rgba(217, 194, 154, 0.5) 0 2px, transparent 2px 9px);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.6s var(--ease) 0.5s;
+}
+
+.phase.is-in::after {
+  transform: none;
+}
+
 .phase__shadow {
-  fill: #141418;
-  stroke: var(--line);
+  fill: url(#moon-dark);
+  stroke: rgba(217, 194, 154, 0.14);
+  stroke-width: 0.6;
 }
 
 .phase__lit {
-  fill: var(--sun);
+  fill: url(#moon-lit);
+}
+
+.phase__maria {
+  fill: url(#moon-mare);
+  mix-blend-mode: multiply;
 }
 
 .phase--full .phase__lit {
   filter: drop-shadow(0 0 14px rgba(255, 236, 200, 0.75));
+}
+
+/* halo 22° di sekeliling bulan purnama, cincin es tipis di atmosfer */
+.phase__halo {
+  fill: none;
+  stroke: rgba(217, 194, 154, 0.22);
+  stroke-width: 0.6;
 }
 
 .phase__year {
@@ -1451,6 +1604,208 @@
 .phase--full h3 {
   color: var(--gold);
   font-style: italic;
+}
+
+/* ---------- sertifikasi: piagam observatorium di bawah fase bulan ---------- */
+.certifications {
+  display: grid;
+  gap: 32px;
+  margin-top: 96px;
+}
+
+.certifications__defs {
+  position: absolute;
+}
+
+.certifications__head {
+  display: grid;
+  gap: 12px;
+}
+
+.certifications__head .label {
+  color: var(--gold);
+}
+
+.certifications__head h3 {
+  font: 400 clamp(32px, 3.4vw, 48px)/1.05 var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+/* kolom menyesuaikan jumlah sertifikat: satu piagam tetap selebar satu kolom, bukan melebar penuh */
+.diplomas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* bingkai ganda seperti kertas piagam: garis luar emas tipis, garis dalam lebih samar */
+.diploma {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 16px;
+  padding: 40px 32px 28px;
+  border: 1px solid rgba(217, 194, 154, 0.26);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(217, 194, 154, 0.09), transparent),
+    linear-gradient(180deg, rgba(217, 194, 154, 0.04), rgba(217, 194, 154, 0.01));
+  text-align: center;
+  transition: border-color 0.6s var(--ease);
+}
+
+.diploma::before,
+.diploma::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+}
+
+.diploma::before {
+  border: 1px solid rgba(217, 194, 154, 0.1);
+}
+
+/* siku emas di keempat sudut bingkai dalam, seperti penjepit logam pada pelat ukir */
+.diploma::after {
+  --corner: linear-gradient(var(--gold), var(--gold));
+  background:
+    var(--corner) top left / 16px 1px, var(--corner) top left / 1px 16px,
+    var(--corner) top right / 16px 1px, var(--corner) top right / 1px 16px,
+    var(--corner) bottom left / 16px 1px, var(--corner) bottom left / 1px 16px,
+    var(--corner) bottom right / 16px 1px, var(--corner) bottom right / 1px 16px;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  transition: opacity 0.6s var(--ease);
+}
+
+.diploma:hover,
+.diploma:focus-within {
+  border-color: rgba(217, 194, 154, 0.5);
+}
+
+.diploma:hover::after,
+.diploma:focus-within::after {
+  opacity: 1;
+}
+
+.diploma__flourish {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diploma__flourish::before,
+.diploma__flourish::after {
+  content: '';
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 194, 154, 0.6));
+}
+
+.diploma__flourish::after {
+  scale: -1 1;
+}
+
+.diploma__flourish svg {
+  width: 10px;
+  height: 10px;
+  fill: var(--gold);
+}
+
+.diploma h4 {
+  font: 400 30px/1.12 var(--font-serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.diploma__issuer {
+  display: grid;
+  gap: 2px;
+  color: var(--fg);
+}
+
+.diploma__issuer span {
+  font: italic 400 16px/1.3 var(--font-serif);
+  color: var(--muted);
+}
+
+/* dua garis tanda tangan mengapit segel; segel duduk tepat di atas garisnya */
+.diploma__foot {
+  --seal: 60px;
+  display: grid;
+  grid-template-columns: 1fr var(--seal) 1fr;
+  align-items: start;
+  gap: 0 14px;
+  align-self: end;
+  width: 100%;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.diploma__foot > :not(.diploma__seal) {
+  margin-top: calc(var(--seal) / 2);
+  padding-top: 12px;
+  border-top: 1px solid rgba(217, 194, 154, 0.22);
+}
+
+.diploma__foot a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.diploma__foot a:hover {
+  color: var(--sun);
+}
+
+.diploma__seal {
+  display: block;
+  width: var(--seal);
+  height: var(--seal);
+  transition: rotate 1.4s var(--ease);
+}
+
+.diploma__seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* segel berputar pelan seperti dial saat piagamnya disorot */
+.diploma:hover .diploma__seal,
+.diploma:focus-within .diploma__seal {
+  rotate: 45deg;
+}
+
+.diploma__rim {
+  fill: rgba(217, 194, 154, 0.06);
+  stroke: url(#seal-metal);
+  stroke-width: 1.2;
+}
+
+.diploma__ticks {
+  stroke: url(#seal-metal);
+  stroke-width: 0.8;
+}
+
+.diploma__ring {
+  fill: none;
+  stroke: rgba(217, 194, 154, 0.35);
+  stroke-width: 0.6;
+}
+
+.diploma__glyph {
+  fill: url(#seal-metal);
+}
+
+.diploma__glyph--line {
+  fill: none;
+  stroke: url(#seal-metal);
+  stroke-width: 1.1;
+  stroke-linecap: round;
 }
 
 /* ---------- kontak: form berbentuk surat yang dikirim lewat amplop ---------- */
@@ -1609,9 +1964,11 @@
   }
 
 
+  /* roda zodiak yang diputar menjorok keluar layar sempit dan membuat halaman bisa digeser ke samping */
   .tools {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 100px;
+    overflow-x: clip;
   }
 
   .phase {
@@ -1622,6 +1979,12 @@
   .phase svg {
     width: 48px;
     height: 48px;
+  }
+
+  .phase:not(:last-child)::after {
+    top: 96px;
+    left: 23.5px;
+    height: calc(100% - 64px);
   }
 
   .phase__year {
