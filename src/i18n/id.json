@@ -5,18 +5,18 @@
   "backToTop": "kembali ke atas",
   "nav": {
     "about": "Tentang",
-    "projects": "Karya",
+    "projects": "Proyek",
     "skills": "Keahlian",
-    "experience": "Perjalanan",
+    "experience": "Pengalaman",
     "contact": "Kontak",
     "cv": "CV",
     "index": "Indeks",
     "close": "Tutup",
     "details": {
       "about": "Siapa saya",
-      "projects": "Proyek di orbitnya",
-      "skills": "Keahlian sebagai rasi bintang",
-      "experience": "Pengalaman menurut fase bulan",
+      "projects": "Proyek yang pernah saya buat",
+      "skills": "Teknologi yang saya pakai",
+      "experience": "Pengalaman kerja dan pendidikan",
       "contact": "Kirim pesan"
     },
     "motto": "MELALUI KESULITAN MENUJU BINTANG",
@@ -27,24 +27,24 @@
     "getInTouch": "Hubungi saya",
     "role": "Web Developer",
     "field": "Sistem Informasi",
-    "observing": "Mengamati Sgr A* · 26.000 tahun cahaya",
-    "hint": "Arahkan kursor ke cakrawala",
+    "observing": "Gerhana total",
+    "hint": "Gerakkan kursor untuk menjelajah",
     "inclination": "Inklinasi",
     "azimuth": "Azimut",
     "localTime": "Waktu lokal",
     "coordinates": "6,21° LS · 106,85° BT",
     "stories": [
       [
-        "01 · Struktur",
-        "Setiap sistem dimulai dari skema yang <em>kokoh</em>."
+        "01 · Database",
+        "Merancang struktur data yang <em>rapi</em> sejak awal."
       ],
       [
-        "02 · Kecepatan",
-        "Query yang menjawab sebelum kamu <em>berkedip</em>."
+        "02 · Performa",
+        "Menjaga aplikasi tetap <em>cepat</em> walau datanya besar."
       ],
       [
-        "03 · Tenang",
-        "Antarmuka yang tahu kapan harus <em>menepi</em>."
+        "03 · Antarmuka",
+        "Membuat tampilan yang <em>mudah</em> dipakai siapa saja."
       ]
     ]
   },
@@ -73,7 +73,7 @@
     "stack": "Stack"
   },
   "certification": {
-    "title": "Kredensial, <em>bersegel</em>",
+    "title": "Sertifikat <em>keahlian</em>",
     "issuedBy": "Diterbitkan oleh",
     "verify": "Verifikasi"
   },
@@ -119,34 +119,34 @@
     "builtWith": "Dibangun dengan Astro dan Cloudflare Workers."
   },
   "meta": {
-    "homeDescription": "Portofolio web developer yang fokus pada aplikasi sarat data."
+    "homeDescription": "Portofolio pribadi web developer: proyek, keahlian, pengalaman, dan kontak."
   },
   "about": {
     "chapter": "Tentang",
-    "plate": "Pelat I · Transit",
+    "plate": "Potret diri",
     "projects": "Proyek selesai",
-    "years": "Tahun berkarya",
-    "skills": "Alat dalam kit"
+    "years": "Tahun pengalaman",
+    "skills": "Teknologi dikuasai"
   },
   "work": {
-    "chapter": "Karya pilihan",
-    "hint": "Klik planet untuk membawanya ke depan",
+    "chapter": "Proyek pilihan",
+    "hint": "Klik planet untuk melihat proyeknya",
     "show": "Tampilkan proyek"
   },
   "toolkit": {
     "chapter": "Keahlian",
-    "title": "Instrumen <em>kerja</em>",
-    "intro": "Rasi-rasi alat kerja di langit yang berputar. Klik salah satu, di peta atau di daftar, dan langit berputar membawanya ke atas."
+    "title": "Teknologi yang <em>saya pakai</em>",
+    "intro": "Bahasa pemrograman, framework, database, dan tools yang saya pakai sehari-hari. Klik salah satu, di peta atau di daftar, untuk menyorotnya."
   },
   "journey": {
-    "chapter": "Perjalanan",
-    "title": "Fase, <em>membesar</em>",
-    "intro": "Setiap langkah menerangi bulan sedikit lagi. Scroll dan lihat ia penuh.",
+    "chapter": "Pengalaman",
+    "title": "Pengalaman & <em>pendidikan</em>",
+    "intro": "Perjalanan saya dari bangku kuliah sampai pekerjaan sekarang.",
     "nextYear": "Berikut",
     "nextPeriod": "Bab berikutnya",
-    "nextTitle": "Timmu",
-    "nextOrg": "Backend atau full-stack, tempat data jadi penting",
-    "nextDescription": "Fase ketika pekerjaan sepenuhnya terang. Kalau timmu butuh orang yang senang membaca query plan, inilah orangnya.",
+    "nextTitle": "Bergabung dengan timmu",
+    "nextOrg": "Posisi backend atau full-stack",
+    "nextDescription": "Saya terbuka untuk posisi backend atau full-stack, terutama yang banyak berurusan dengan data. Kalau timmu sedang mencari, mari bicara.",
     "phases": {
       "crescent": "Sabit awal",
       "quarter": "Kuartal pertama",
@@ -156,7 +156,7 @@
   },
   "contactSection": {
     "chapter": "Kontak",
-    "title": "Kirim <em>email</em>",
+    "title": "Mari <em>bekerja sama</em>",
     "steps": [
       "Buka amplop, lalu tulis pesanmu",
       "Klik kirim, pesanmu langsung sampai ke saya",

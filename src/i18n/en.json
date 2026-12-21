@@ -5,18 +5,18 @@
   "backToTop": "back to top",
   "nav": {
     "about": "About",
-    "projects": "Work",
-    "skills": "Toolkit",
-    "experience": "Journey",
+    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Experience",
     "contact": "Contact",
     "cv": "CV",
     "index": "Index",
     "close": "Close",
     "details": {
       "about": "Who I am",
-      "projects": "Projects in orbit",
-      "skills": "Skills as constellations",
-      "experience": "Experience by moon phase",
+      "projects": "Projects I have built",
+      "skills": "Technologies I use",
+      "experience": "Work and education",
       "contact": "Write to me"
     },
     "motto": "THROUGH HARDSHIP TO THE STARS",
@@ -27,24 +27,24 @@
     "getInTouch": "Get in touch",
     "role": "Web Developer",
     "field": "Information Systems",
-    "observing": "Observing Sgr A* · 26,000 light-years",
-    "hint": "Move your cursor into the horizon",
+    "observing": "Total eclipse",
+    "hint": "Move your cursor to explore",
     "inclination": "Inclination",
     "azimuth": "Azimuth",
     "localTime": "Local time",
     "coordinates": "6.21° S · 106.85° E",
     "stories": [
       [
-        "01 · Structure",
-        "Every system starts with a schema that <em>holds</em>."
+        "01 · Database",
+        "Designing data structures that stay <em>clean</em>."
       ],
       [
-        "02 · Speed",
-        "Queries that answer before you <em>blink</em>."
+        "02 · Performance",
+        "Keeping apps <em>fast</em>, even with large data."
       ],
       [
-        "03 · Calm",
-        "Interfaces that simply get out of <em>the way</em>."
+        "03 · Interface",
+        "Building screens anyone can <em>use</em>."
       ]
     ]
   },
@@ -73,7 +73,7 @@
     "stack": "Stack"
   },
   "certification": {
-    "title": "Credentials, <em>sealed</em>",
+    "title": "Professional <em>certificates</em>",
     "issuedBy": "Issued by",
     "verify": "Verify"
   },
@@ -119,34 +119,34 @@
     "builtWith": "Built with Astro and Cloudflare Workers."
   },
   "meta": {
-    "homeDescription": "Portfolio of a web developer focused on data-heavy applications."
+    "homeDescription": "Personal portfolio of a web developer: projects, skills, experience, and contact."
   },
   "about": {
     "chapter": "About",
-    "plate": "Plate I · Transit",
+    "plate": "Portrait",
     "projects": "Projects shipped",
-    "years": "Years building",
-    "skills": "Tools in the kit"
+    "years": "Years of experience",
+    "skills": "Technologies used"
   },
   "work": {
-    "chapter": "Selected work",
-    "hint": "Click a planet to bring it forward",
+    "chapter": "Selected projects",
+    "hint": "Click a planet to see its project",
     "show": "Show project"
   },
   "toolkit": {
-    "chapter": "Toolkit",
-    "title": "Instruments of <em>the trade</em>",
-    "intro": "Constellations of tools on a turning sky. Click one, on the chart or in the list, and the sky turns to bring it overhead."
+    "chapter": "Skills",
+    "title": "Tools I <em>work with</em>",
+    "intro": "Languages, frameworks, databases, and tools I use day to day. Click one, on the chart or in the list, to highlight it."
   },
   "journey": {
-    "chapter": "Journey",
-    "title": "Phases, <em>waxing</em>",
-    "intro": "Each step lights a little more of the moon. Scroll and watch it fill.",
+    "chapter": "Experience",
+    "title": "Experience & <em>education</em>",
+    "intro": "From university to my current role.",
     "nextYear": "Next",
     "nextPeriod": "Next chapter",
-    "nextTitle": "Your team",
-    "nextOrg": "Backend or full-stack, where data matters",
-    "nextDescription": "The phase where the work is fully lit. If your team needs someone who reads query plans for fun, this is the one.",
+    "nextTitle": "Joining your team",
+    "nextOrg": "Backend or full-stack role",
+    "nextDescription": "I am open to backend or full-stack roles, especially ones that deal with a lot of data. If your team is hiring, let's talk.",
     "phases": {
       "crescent": "Waxing crescent",
       "quarter": "First quarter",
@@ -156,7 +156,7 @@
   },
   "contactSection": {
     "chapter": "Contact",
-    "title": "Send an <em>email</em>",
+    "title": "Let's <em>work together</em>",
     "steps": [
       "Open the envelope and write your message",
       "Hit send and it reaches me right away",
