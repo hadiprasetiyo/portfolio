@@ -36,15 +36,15 @@
     "stories": [
       [
         "01 · Database",
-        "Merancang struktur data yang <em>rapi</em> sejak awal."
+        "Semua dimulai dari database yang <em>tertata</em>."
       ],
       [
         "02 · REST API",
-        "Membangun API yang <em>jelas</em> dan mudah dipakai."
+        "API yang <em>enak</em> dipakai developer lain."
       ],
       [
         "03 · Antarmuka",
-        "Membuat tampilan yang <em>mudah</em> dipakai siapa saja."
+        "Tampilan yang langsung <em>dimengerti</em> pengguna."
       ]
     ]
   },

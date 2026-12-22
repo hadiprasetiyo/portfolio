@@ -36,15 +36,15 @@
     "stories": [
       [
         "01 · Database",
-        "Designing data structures that stay <em>clean</em>."
+        "It all starts with a database that's <em>tidy</em>."
       ],
       [
         "02 · REST API",
-        "Building APIs that are <em>clear</em> and easy to use."
+        "APIs other developers <em>enjoy</em> using."
       ],
       [
         "03 · Interface",
-        "Building screens anyone can <em>use</em>."
+        "Screens people get at a <em>glance</em>."
       ]
     ]
   },
