@@ -11,7 +11,7 @@ INSERT INTO profile (id, full_name, headline_en, headline_id, bio_en, bio_id, lo
   'Cikarang, Bekasi',
   'hadiiyok01@gmail.com',
   'https://github.com/hadiprasetiyo',
-  NULL
+  'https://www.linkedin.com/in/hadiprasetiyo'
 );
 
 INSERT INTO skills (id, name, category, sort_order) VALUES
