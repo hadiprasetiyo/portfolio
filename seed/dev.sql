@@ -91,9 +91,9 @@ Laravel 12, Filament 3, Tailwind CSS 4, dan Vite.',
    NULL, 'https://github.com/hadiprasetiyo/skybarbershop', 1, 1, '2025-07-01T00:00:00Z'),
   (2, 'civicpulse',
    'CivicPulse', 'CivicPulse',
-   'A public complaint website, built as a team final project in MSIB Batch 5. Citizens file complaints, admins respond and export reports.',
-   'Website pengaduan masyarakat, proyek akhir tim di MSIB Batch 5. Warga mengirim aduan, admin menanggapi dan mengekspor laporannya.',
-   'The final project of MSIB Batch 5 at PT Nurul Fikri Cipta Inovasi, built by a team of four. I made the most commits in the team repository (130 of 159).
+   'A public complaint website, the MSIB Batch 5 final project I led as Project Manager. Citizens file complaints, admins respond and export reports.',
+   'Website pengaduan masyarakat, proyek akhir MSIB Batch 5 yang saya pimpin sebagai Project Manager. Warga mengirim aduan, admin menanggapi dan mengekspor laporannya.',
+   'The final project of MSIB Batch 5 at PT Nurul Fikri Cipta Inovasi, built by a team of four with me as Project Manager. Besides leading the team, I also wrote code and made the most commits in the repository (130 of 159).
 
 ## Features
 
@@ -105,7 +105,7 @@ Laravel 12, Filament 3, Tailwind CSS 4, dan Vite.',
 ## My part
 
 I set up the project skeleton and data models, built token based login and registration for the API and the admin profile page, then cleaned up routes and fixed bugs before release. I also reviewed and merged my teammates'' pull requests.',
-   'Proyek akhir MSIB Batch 5 di PT Nurul Fikri Cipta Inovasi, dikerjakan berempat. Di repositori tim, saya penyumbang commit terbanyak (130 dari 159).
+   'Proyek akhir MSIB Batch 5 di PT Nurul Fikri Cipta Inovasi, dikerjakan berempat dengan saya sebagai Project Manager. Selain memimpin tim, saya juga ikut menulis kode dan menjadi penyumbang commit terbanyak di repositori (130 dari 159).
 
 ## Fitur
 
