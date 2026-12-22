@@ -20,7 +20,7 @@ const body = renderMarkdown(localized(project, 'body', lang));
 
 <Base title={title} description={summary} lang={lang} path={`/projects/${project.slug}`}>
   <article class="container project">
-    <a class="project__back" href={`/${lang}/#projects`}>← {dictionary.project.backToProjects}</a>
+    <a class="project__back" href={`/${lang}/#${project.slug}`}>← {dictionary.project.backToProjects}</a>
     <header class="project__header">
       <h1>{title}</h1>
       {summary && <p class="project__summary">{summary}</p>}

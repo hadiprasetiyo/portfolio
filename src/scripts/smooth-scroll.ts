@@ -18,3 +18,8 @@ export const scrollToY = (top: number) => {
   else scrollTo({ top, behavior: 'auto' });
 };
 
+export const jumpToY = (top: number) => {
+  if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+  else scrollTo({ top, behavior: 'instant' });
+};
+

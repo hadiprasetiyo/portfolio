@@ -98,6 +98,15 @@ export function startNavigation() {
     queue();
   });
 
+  // ganti bahasa membawa posisi baca: proyek yang sedang tampil, atau bab yang sedang dibaca
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.language-switcher a')) {
+    link.addEventListener('click', () => {
+      const chapter = rows[current]?.hash ?? '';
+      const project = document.querySelector<HTMLElement>('.detail.is-active')?.dataset.slug;
+      link.hash = chapter === '#projects' && project ? project : chapter;
+    });
+  }
+
   const isOpen = () => button.getAttribute('aria-expanded') === 'true';
   const setOpen = (open: boolean) => {
     if (open) {

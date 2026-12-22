@@ -136,7 +136,7 @@ const phases = [
   },
 ];
 
-const homeData = { projects: numerals.map((numeral) => ({ numeral })), signs: signs.map((sign, index) => ({ group: sign.group, mark: signMarks[index], degree: signDegree(index) })) };
+const homeData = { projects: projects.map((project, index) => ({ numeral: numerals[index], slug: project.slug })), signs: signs.map((sign, index) => ({ group: sign.group, mark: signMarks[index], degree: signDegree(index) })) };
 const title = profile ? `${fullName} · ${headline}` : 'Portfolio';
 ---
 
@@ -237,7 +237,7 @@ const title = profile ? `${fullName} · ${headline}` : 'Portfolio';
             </h2>
             <div class="panel__details" aria-live="polite">
               {projects.map((project, index) => (
-                <article class:list={['detail', { 'is-active': index === 0 }]}>
+                <article class:list={['detail', { 'is-active': index === 0 }]} data-slug={project.slug}>
                   <div class="detail__body" aria-hidden="true" set:html={planetMarkup(index)} />
                   <p class="label">
                     {numerals[index]} · {project.published_at.slice(0, 4)} · {bodyFor(index).name}
