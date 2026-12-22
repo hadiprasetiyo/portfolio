@@ -12,7 +12,7 @@ import saturnTexture from '../assets/planets/saturn.webp?url';
 import uranusTexture from '../assets/planets/uranus.webp?url';
 import venusTexture from '../assets/planets/venus.webp?url';
 import { clamp, seeded, smooth } from './math';
-import { scrollToY } from './smooth-scroll';
+import { jumpToY, scrollToY } from './smooth-scroll';
 
 export function startHome() {
   const app = document;
@@ -437,14 +437,16 @@ export function startHome() {
     ['pointerenter', 'focus'].forEach((type) => planet.button.addEventListener(type, show(true)));
     ['pointerleave', 'blur'].forEach((type) => planet.button.addEventListener(type, show(false)));
   });
+  const projectTop = (index) =>
+    stacked.matches
+      ? detailItems[index].getBoundingClientRect().top + scrollY - innerHeight * 0.12
+      : works.getBoundingClientRect().top + scrollY + (index / Math.max(1, data.projects.length - 1)) * (works.offsetHeight - innerHeight) + 2;
   planetButtons.forEach((button) => {
     if (!button.dataset.work) return;
-    button.addEventListener('click', () => {
-      const index = Number(button.dataset.work);
-      const top = works.getBoundingClientRect().top + scrollY + (index / Math.max(1, data.projects.length - 1)) * (works.offsetHeight - innerHeight) + 2;
-      scrollToY(top);
-    });
+    button.addEventListener('click', () => scrollToY(projectTop(Number(button.dataset.work))));
   });
+  // tombol Back dari studi kasus kembali ke proyek yang sama, bukan ke proyek pertama
+  detailItems.forEach((item) => item.querySelector('.link')?.addEventListener('click', () => history.replaceState(null, '', `#${item.dataset.slug}`)));
 
   /* ---------- planisfer zodiak: klik rasi, langit berputar membawanya ke bawah penunjuk ---------- */
   const zodiac = app.querySelector('.zodiac');
@@ -613,6 +615,12 @@ export function startHome() {
     placeOrrery(0);
   });
   layoutOrrery();
+  // browser baru melompat ke anchor setelah semua aset dimuat, jadi lompat sendiri begitu skrip jalan
+  const target = decodeURIComponent(location.hash.slice(1));
+  const linked = data.projects.findIndex((project) => project.slug === target);
+  const section = target && document.getElementById(target);
+  if (linked >= 0) jumpToY(projectTop(linked));
+  else if (section) jumpToY(section.getBoundingClientRect().top + scrollY);
   onScroll();
   placeOrrery(0);
   if (reduce) return;
