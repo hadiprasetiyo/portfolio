@@ -4,47 +4,52 @@
 INSERT INTO profile (id, full_name, headline_en, headline_id, bio_en, bio_id, location, public_email, github_url, linkedin_url) VALUES (
   1,
   'Hadi Prasetiyo',
-  'Web developer building data-heavy applications that stay fast on slow connections.',
-  'Web developer yang membangun aplikasi sarat data dan tetap cepat di koneksi lambat.',
-  'I''m Hadi, an Information Systems graduate who enjoys the parts of software that rarely get shown off: designing *database schemas* that hold up, reading query plans, and building forms people actually find easy to use. Day to day I work with PHP and SQL, and I''m currently deepening my TypeScript, partly by building this site.',
-  'Saya Hadi, lulusan Sistem Informasi yang senang mengerjakan bagian software yang jarang terlihat: merancang *skema database* yang rapi, menelusuri query plan, dan membuat form yang benar-benar nyaman dipakai. Sehari-hari saya bekerja dengan PHP dan SQL, dan saat ini sedang memperdalam TypeScript, salah satunya lewat situs ini.',
-  'Jakarta, Indonesia',
-  'hello@example.com',
+  'Building web apps and REST APIs, from the database to the interface.',
+  'Membangun aplikasi web dan REST API, dari database sampai tampilan.',
+  'I''m Hadi, a Full Stack Web Developer and Information Systems graduate from Universitas Mulawarman. I build web apps and *REST APIs* with Laravel, PHP, JavaScript, and MySQL, from database design to interfaces that are easy to use. Through the MSIB program, I have also led a team as Project Manager.',
+  'Saya Hadi, Full Stack Web Developer lulusan Sistem Informasi Universitas Mulawarman. Saya membangun aplikasi web dan *REST API* dengan Laravel, PHP, JavaScript, dan MySQL, dari rancangan database sampai tampilan yang nyaman dipakai. Lewat program MSIB, saya juga pernah memimpin tim sebagai Project Manager.',
+  'Cikarang, Bekasi',
+  'hadiiyok01@gmail.com',
   'https://github.com/hadiprasetiyo',
-  'https://www.linkedin.com/in/hadiprasetiyo'
+  NULL
 );
 
 INSERT INTO skills (id, name, category, sort_order) VALUES
-  (1, 'PHP', 'language', 1),
-  (2, 'TypeScript', 'language', 2),
-  (3, 'SQL', 'language', 3),
-  (4, 'Laravel', 'framework', 1),
-  (5, 'Vue', 'framework', 2),
-  (6, 'Astro', 'framework', 3),
+  (1, 'HTML & CSS', 'language', 1),
+  (2, 'JavaScript', 'language', 2),
+  (3, 'PHP', 'language', 3),
+  (4, 'Python', 'language', 4),
+  (5, 'Java', 'language', 5),
+  (6, 'Laravel', 'framework', 1),
   (7, 'MySQL', 'database', 1),
-  (8, 'PostgreSQL', 'database', 2),
-  (9, 'SQLite', 'database', 3),
-  (10, 'Git', 'tool', 1),
-  (11, 'Docker', 'tool', 2),
-  (12, 'Cloudflare Workers', 'tool', 3);
+  (8, 'Git/GitHub', 'tool', 1),
+  (9, 'Postman', 'tool', 2),
+  (10, 'Figma', 'tool', 3);
 
 INSERT INTO experiences (kind, organization, title_en, title_id, description_en, description_id, location, started_on, ended_on, sort_order) VALUES
-  ('work', 'Sample Retail Co.', 'Junior Web Developer', 'Junior Web Developer',
-   'Rebuilt the stock reconciliation module in Laravel. Moved nightly batch jobs to indexed queries, cutting the report from two days to forty minutes.',
-   'Membangun ulang modul rekonsiliasi stok dengan Laravel. Memindahkan batch job malam ke query berindeks, laporan yang tadinya dua hari jadi empat puluh menit.',
-   'Jakarta', '2025-02', NULL, 1),
-  ('work', 'Campus IT Office', 'Web Developer Intern', 'Magang Web Developer',
-   'Built an internal room booking tool used by four faculties. Replaced a shared spreadsheet that double-booked rooms every week.',
-   'Membuat aplikasi peminjaman ruangan untuk empat fakultas. Menggantikan spreadsheet bersama yang membuat ruangan terpesan ganda setiap minggu.',
-   'Depok', '2024-06', '2024-12', 2),
-  ('education', 'Sample University', 'B.S. Information Systems', 'S1 Sistem Informasi',
-   'Thesis on query optimization for reporting workloads on MySQL.',
-   'Skripsi tentang optimasi query untuk beban kerja laporan di MySQL.',
-   'Depok', '2020-09', '2024-08', 3);
+  ('work', 'PT Yunta Mandiri Grup', 'Mastering Full-Stack Development (MSIB Batch 6)', 'Mastering Full-Stack Development (MSIB Batch 6)',
+   'Developed web app features with Laravel, PHP, JavaScript, and MySQL, and designed the database around what each app needed. Finished a case study project with the team. Graded 93 (A).',
+   'Mengembangkan fitur aplikasi web dengan Laravel, PHP, JavaScript, dan MySQL, serta merancang database sesuai kebutuhan aplikasi. Menyelesaikan proyek studi kasus bersama tim. Lulus dengan nilai 93 (predikat A).',
+   '', '2024-02', '2024-06', 1),
+  ('work', 'Disdukcapil Kota Samarinda', 'Internship', 'Praktik Kerja Lapangan',
+   'Verified civil registration documents such as birth certificates, then entered and updated the records in the information system accurately.',
+   'Memverifikasi dokumen kependudukan seperti akta kelahiran, lalu menginput dan memperbarui datanya ke sistem informasi secara akurat.',
+   'Samarinda', '2024-02', '2024-04', 2),
+  ('work', 'PT Nurul Fikri Cipta Inovasi', 'Fullstack Web Developer (MSIB Batch 5)', 'Fullstack Web Developer (MSIB Batch 5)',
+   'Built full-stack web apps and REST APIs with Laravel, PHP, JavaScript, and MySQL, tested with Postman. Finished a team final project using Git/GitHub. Graded 91 (A).',
+   'Membangun aplikasi web full-stack dan REST API dengan Laravel, PHP, JavaScript, dan MySQL, lalu mengujinya dengan Postman. Proyek akhir dikerjakan bersama tim dengan Git/GitHub. Lulus dengan nilai 91 (predikat A).',
+   '', '2023-08', '2023-12', 3),
+  ('education', 'Universitas Mulawarman', 'Bachelor of Information Systems', 'S1 Sistem Informasi',
+   'GPA 3.82 out of 4.00.',
+   'IPK 3,82 dari 4,00.',
+   'Samarinda', '2021-07', '2026-02', 4);
 
 INSERT INTO certifications (name, issuer, issued_on, credential_url, sort_order) VALUES
-  ('Sample Cloud Practitioner', 'Sample Cloud Academy', '2025-05', 'https://example.com/credential/123', 1),
-  ('Sample Web Developer Path', 'Sample Coding School', '2024-03', NULL, 2);
+  ('Mastering Full-Stack Development (MSIB Batch 6)', 'PT Yunta Mandiri Grup', '2024-06', NULL, 1),
+  ('Fullstack Web Developer (MSIB Batch 5)', 'PT Nurul Fikri Cipta Inovasi', '2023-12', NULL, 2),
+  ('Praktik Kerja Lapangan', 'Disdukcapil Kota Samarinda', '2024-04', NULL, 3),
+  ('Database Programming with SQL', 'Oracle Academy', '2022-11', NULL, 4),
+  ('Command Line Course', 'Progate', '2022-03', NULL, 5);
 
 INSERT INTO projects (id, slug, title_en, title_id, summary_en, summary_id, body_en, body_id, live_url, repo_url, featured, sort_order, published_at) VALUES
   (1, 'inventory-reconciliation',
@@ -93,5 +98,4 @@ Laporan bulanan dari **dua hari** jadi **empat puluh menit**.',
    '', '', NULL, NULL, 0, 3, NULL);
 
 INSERT INTO project_skill (project_id, skill_id) VALUES
-  (1, 1), (1, 4), (1, 7),
-  (2, 5), (2, 9), (2, 2);
+  (1, 3), (1, 6), (1, 7), (2, 2), (2, 7), (2, 1);

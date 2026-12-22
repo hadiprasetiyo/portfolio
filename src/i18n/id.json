@@ -25,22 +25,22 @@
   "hero": {
     "viewCv": "Lihat CV",
     "getInTouch": "Hubungi saya",
-    "role": "Web Developer",
+    "role": "Full Stack Web Developer",
     "field": "Sistem Informasi",
     "observing": "Gerhana total",
     "hint": "Gerakkan kursor untuk menjelajah",
     "inclination": "Inklinasi",
     "azimuth": "Azimut",
     "localTime": "Waktu lokal",
-    "coordinates": "6,21° LS · 106,85° BT",
+    "coordinates": "6,29° LS · 107,15° BT",
     "stories": [
       [
         "01 · Database",
         "Merancang struktur data yang <em>rapi</em> sejak awal."
       ],
       [
-        "02 · Performa",
-        "Menjaga aplikasi tetap <em>cepat</em> walau datanya besar."
+        "02 · REST API",
+        "Membangun API yang <em>jelas</em> dan mudah dipakai."
       ],
       [
         "03 · Antarmuka",
@@ -125,7 +125,7 @@
     "chapter": "Tentang",
     "plate": "Potret diri",
     "projects": "Proyek selesai",
-    "years": "Tahun pengalaman",
+    "certificates": "Sertifikat",
     "skills": "Teknologi dikuasai"
   },
   "work": {
@@ -141,12 +141,12 @@
   "journey": {
     "chapter": "Pengalaman",
     "title": "Pengalaman & <em>pendidikan</em>",
-    "intro": "Perjalanan saya dari bangku kuliah sampai pekerjaan sekarang.",
+    "intro": "Perjalanan belajar dan bekerja saya, dari bangku kuliah sampai hari ini.",
     "nextYear": "Berikut",
     "nextPeriod": "Bab berikutnya",
     "nextTitle": "Bergabung dengan timmu",
-    "nextOrg": "Posisi backend atau full-stack",
-    "nextDescription": "Saya terbuka untuk posisi backend atau full-stack, terutama yang banyak berurusan dengan data. Kalau timmu sedang mencari, mari bicara.",
+    "nextOrg": "Posisi full-stack atau backend",
+    "nextDescription": "Saya terbuka untuk posisi full-stack atau backend web developer. Kalau timmu sedang mencari, mari bicara.",
     "phases": {
       "crescent": "Sabit awal",
       "quarter": "Kuartal pertama",

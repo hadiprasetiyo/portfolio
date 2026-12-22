@@ -45,7 +45,8 @@ const surname = restOfName.join(' ');
 const headline = profile ? localized(profile, 'headline', lang) : '';
 const bio = profile ? localized(profile, 'bio', lang) : '';
 const work = experiences.filter((experience) => experience.kind === 'work');
-const currentRole = work.find((experience) => experience.ended_on === null) ?? work[0];
+// tanpa pekerjaan yang masih berjalan, tampilkan bidang umum, bukan nama program magang terakhir
+const currentRole = work.find((experience) => experience.ended_on === null);
 const city = profile?.location.split(',')[0] ?? '';
 
 // segel medali di piagam sertifikat: tiap sertifikat punya lambang langit dan jumlah gerigi tepi sendiri
@@ -84,10 +85,10 @@ const sealFor = (index: number) => {
 };
 
 /* About: angka statistik dihitung dari data, bukan diketik */
-const firstYear = Math.min(...experiences.map((experience) => Number(experience.started_on.slice(0, 4))), new Date().getFullYear());
 const stats = [
   { label: dictionary.about.projects, value: projects.length },
-  { label: dictionary.about.years, value: Math.max(1, new Date().getFullYear() - firstYear) },
+  // bukan "tahun pengalaman": dihitung dari awal kuliah jadi terlalu besar untuk fresh graduate
+  { label: dictionary.about.certificates, value: certifications.length },
   { label: dictionary.about.skills, value: skills.length },
 ];
 

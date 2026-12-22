@@ -25,22 +25,22 @@
   "hero": {
     "viewCv": "View CV",
     "getInTouch": "Get in touch",
-    "role": "Web Developer",
+    "role": "Full Stack Web Developer",
     "field": "Information Systems",
     "observing": "Total eclipse",
     "hint": "Move your cursor to explore",
     "inclination": "Inclination",
     "azimuth": "Azimuth",
     "localTime": "Local time",
-    "coordinates": "6.21° S · 106.85° E",
+    "coordinates": "6.29° S · 107.15° E",
     "stories": [
       [
         "01 · Database",
         "Designing data structures that stay <em>clean</em>."
       ],
       [
-        "02 · Performance",
-        "Keeping apps <em>fast</em>, even with large data."
+        "02 · REST API",
+        "Building APIs that are <em>clear</em> and easy to use."
       ],
       [
         "03 · Interface",
@@ -125,7 +125,7 @@
     "chapter": "About",
     "plate": "Portrait",
     "projects": "Projects shipped",
-    "years": "Years of experience",
+    "certificates": "Certificates",
     "skills": "Technologies used"
   },
   "work": {
@@ -141,12 +141,12 @@
   "journey": {
     "chapter": "Experience",
     "title": "Experience & <em>education</em>",
-    "intro": "From university to my current role.",
+    "intro": "My path through study and work, from university to today.",
     "nextYear": "Next",
     "nextPeriod": "Next chapter",
     "nextTitle": "Joining your team",
-    "nextOrg": "Backend or full-stack role",
-    "nextDescription": "I am open to backend or full-stack roles, especially ones that deal with a lot of data. If your team is hiring, let's talk.",
+    "nextOrg": "Full-stack or backend role",
+    "nextDescription": "I am open to full-stack or backend web developer roles. If your team is hiring, let's talk.",
     "phases": {
       "crescent": "Waxing crescent",
       "quarter": "First quarter",
