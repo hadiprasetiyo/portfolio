@@ -21,10 +21,16 @@ INSERT INTO skills (id, name, category, sort_order) VALUES
   (4, 'Python', 'language', 4),
   (5, 'Java', 'language', 5),
   (6, 'Laravel', 'framework', 1),
+  (13, 'Tailwind CSS', 'framework', 2),
+  (14, 'Bootstrap', 'framework', 3),
+  (11, 'React', 'framework', 4),
+  (12, 'FastAPI', 'framework', 5),
   (7, 'MySQL', 'database', 1),
+  (15, 'PostgreSQL', 'database', 2),
   (8, 'Git/GitHub', 'tool', 1),
   (9, 'Postman', 'tool', 2),
-  (10, 'Figma', 'tool', 3);
+  (10, 'Figma', 'tool', 3),
+  (16, 'Docker', 'tool', 4);
 
 INSERT INTO experiences (kind, organization, title_en, title_id, description_en, description_id, location, started_on, ended_on, sort_order) VALUES
   ('work', 'PT Yunta Mandiri Grup', 'Mastering Full-Stack Development (MSIB Batch 6)', 'Mastering Full-Stack Development (MSIB Batch 6)',
@@ -52,50 +58,122 @@ INSERT INTO certifications (name, issuer, issued_on, credential_url, sort_order)
   ('Command Line Course', 'Progate', '2022-03', NULL, 5);
 
 INSERT INTO projects (id, slug, title_en, title_id, summary_en, summary_id, body_en, body_id, live_url, repo_url, featured, sort_order, published_at) VALUES
-  (1, 'inventory-reconciliation',
-   'Inventory reconciliation for a retail chain', 'Rekonsiliasi stok untuk jaringan ritel',
-   'Cut stock reconciliation from two days to forty minutes by moving counts to a shared database.',
-   'Rekonsiliasi stok dari dua hari jadi empat puluh menit dengan memindahkan hitungan ke database bersama.',
-   '## Problem
-
-Each store counted stock in its own spreadsheet. Head office merged them by hand every month, and the numbers never matched.
+  (1, 'skybarbershop',
+   'SkyBarbershop', 'SkyBarbershop',
+   'Online barbershop booking. Customers pick a free time slot and barber, admins run the schedule from one dashboard.',
+   'Booking barbershop online. Pelanggan memilih jam dan capster yang masih kosong, admin mengatur jadwal dari satu dashboard.',
+   'Without a booking system, customers only find out which slots and barbers are free once they walk in. SkyBarbershop moves that queue to the web.
 
 ## What I built
 
-- A Laravel app where stores submit counts directly
-- Indexed reporting queries instead of a nightly batch job
-- A mismatch view that shows only the items that need a recount
+- Booking flow: the customer picks a time, then only barbers who are still free at that time are shown.
+- A clash check before saving, so one barber can never be booked twice for the same slot.
+- Admins open time slots per date and move each booking through pending, confirmed, done, or cancelled.
+- An admin dashboard in Filament: total bookings, top services, top customers, favourite barbers, and recent activity.
+- Two roles, admin and customer, handled with spatie/laravel-permission.
 
-## Result
+## Stack
 
-The monthly report went from **two days** to **forty minutes**.
-
-<script>alert("raw html harus di-escape")</script>',
-   '## Masalah
-
-Setiap toko menghitung stok di spreadsheet masing-masing. Kantor pusat menggabungkannya manual setiap bulan, dan angkanya tidak pernah cocok.
+Laravel 12, Filament 3, Tailwind CSS 4, and Vite.',
+   'Tanpa sistem booking, pelanggan baru tahu jam dan capster mana yang kosong setelah datang ke tempat. SkyBarbershop memindahkan antrean itu ke web.
 
 ## Yang saya bangun
 
-- Aplikasi Laravel tempat toko mengirim hitungan langsung
-- Query laporan berindeks, menggantikan batch job malam
-- Tampilan selisih yang hanya menunjukkan barang yang perlu dihitung ulang
+- Alur booking: pelanggan memilih jam, lalu hanya capster yang belum dipesan di jam itu yang ditampilkan.
+- Pengecekan bentrok sebelum menyimpan, jadi satu capster tidak bisa dipesan dua kali di jam yang sama.
+- Admin membuka slot jam per tanggal dan mengubah status booking: menunggu, dikonfirmasi, selesai, atau dibatalkan.
+- Dashboard admin dengan Filament: total booking, layanan terlaris, pelanggan teratas, capster favorit, dan aktivitas terbaru.
+- Dua peran, admin dan pengguna, diatur dengan spatie/laravel-permission.
 
-## Hasil
+## Teknologi
 
-Laporan bulanan dari **dua hari** jadi **empat puluh menit**.',
-   NULL, 'https://github.com/hadiprasetiyo/sample-inventory', 1, 1, '2025-08-01T00:00:00Z'),
-  (2, 'room-booking',
-   'Room booking for four faculties', 'Peminjaman ruangan untuk empat fakultas',
-   'Replaced a shared spreadsheet that double-booked rooms every week.',
-   'Menggantikan spreadsheet bersama yang membuat ruangan terpesan ganda setiap minggu.',
-   'A booking tool with a database constraint that makes double booking impossible, not just unlikely. [Try a bad link](javascript:alert(1)).',
-   'Aplikasi peminjaman dengan constraint database yang membuat pesanan ganda mustahil, bukan sekadar jarang terjadi.',
-   'https://example.com', NULL, 0, 2, '2024-12-15T00:00:00Z'),
-  (3, 'draft-project',
+Laravel 12, Filament 3, Tailwind CSS 4, dan Vite.',
+   NULL, 'https://github.com/hadiprasetiyo/skybarbershop', 1, 1, '2025-07-01T00:00:00Z'),
+  (2, 'civicpulse',
+   'CivicPulse', 'CivicPulse',
+   'A public complaint website, built as a team final project in MSIB Batch 5. Citizens file complaints, admins respond and export reports.',
+   'Website pengaduan masyarakat, proyek akhir tim di MSIB Batch 5. Warga mengirim aduan, admin menanggapi dan mengekspor laporannya.',
+   'The final project of MSIB Batch 5 at PT Nurul Fikri Cipta Inovasi, built by a team of four. I made the most commits in the team repository (130 of 159).
+
+## Features
+
+- Citizens sign up, file complaints, and follow the history and responses to each one.
+- Admins see every complaint, respond to it, and manage user data.
+- Complaint reports export to Excel and PDF.
+- JSON endpoints for user and complaint data, with token based login and registration.
+
+## My part
+
+I set up the project skeleton and data models, built token based login and registration for the API and the admin profile page, then cleaned up routes and fixed bugs before release. I also reviewed and merged my teammates'' pull requests.',
+   'Proyek akhir MSIB Batch 5 di PT Nurul Fikri Cipta Inovasi, dikerjakan berempat. Di repositori tim, saya penyumbang commit terbanyak (130 dari 159).
+
+## Fitur
+
+- Warga mendaftar, mengirim aduan, lalu memantau riwayat dan tanggapan atas aduannya.
+- Admin melihat semua aduan, memberi tanggapan, dan mengelola data pengguna.
+- Laporan aduan bisa diekspor ke Excel dan PDF.
+- Endpoint JSON untuk data pengguna dan aduan, dengan login dan registrasi berbasis token.
+
+## Bagian saya
+
+Saya menyiapkan struktur awal proyek dan model datanya, membuat login dan registrasi lewat token API, halaman profil admin, lalu merapikan route dan memperbaiki bug menjelang rilis. Pull request dari anggota tim juga saya review dan gabungkan.',
+   NULL, 'https://github.com/ValleryUniverse/CivicPulse', 1, 2, '2023-12-01T00:00:00Z'),
+  (3, 'task-tracker',
+   'Task Tracker', 'Task Tracker',
+   'A team task app with a FastAPI REST API and a React interface. Database, backend, and frontend start with one Docker Compose command.',
+   'Aplikasi tugas tim dengan REST API FastAPI dan antarmuka React. Database, backend, dan frontend jalan dengan satu perintah Docker Compose.',
+   'An app for managing a team''s internal tasks, split into a REST API and a frontend.
+
+## Features
+
+- Create, edit, and delete tasks, with title validation.
+- Filter by Todo, In Progress, and Done, with a count for each.
+- Change status right from the card. The screen updates at once and rolls back if the request fails.
+- A stats card fed by a summary endpoint.
+
+## Technical notes
+
+- REST API with FastAPI, SQLAlchemy 2, and Pydantic v2: `GET`, `POST`, `PUT`, `DELETE /tasks` and `GET /tasks/stats`.
+- React 19 and Vite on the frontend, with no UI library.
+- Docker Compose runs PostgreSQL 16, the backend, and the frontend. The backend only starts once the database passes its healthcheck.',
+   'Aplikasi untuk mengelola tugas internal tim, dipisah menjadi REST API dan frontend.
+
+## Fitur
+
+- Tambah, ubah, dan hapus tugas, dengan validasi judul.
+- Filter status Todo, In Progress, dan Done, lengkap dengan jumlah tiap status.
+- Status bisa diganti langsung dari kartu. Tampilan langsung berubah, dan kembali seperti semula kalau request gagal.
+- Kartu statistik dari endpoint ringkasan.
+
+## Teknis
+
+- REST API dengan FastAPI, SQLAlchemy 2, dan Pydantic v2: `GET`, `POST`, `PUT`, `DELETE /tasks` serta `GET /tasks/stats`.
+- Frontend React 19 dan Vite, tanpa library UI.
+- Docker Compose menjalankan PostgreSQL 16, backend, dan frontend. Backend baru menyala setelah database lolos healthcheck.',
+   NULL, 'https://github.com/hadiprasetiyo/task-tracker', 0, 3, '2026-08-01T00:00:00Z'),
+  (4, 'sneaksavenue',
+   'SneaksAvenue', 'SneaksAvenue',
+   'A catalogue of international shoe brands with an admin panel for products, prices, brands, and photos.',
+   'Katalog sepatu merek internasional dengan panel admin untuk mengelola produk, harga, merek, dan foto.',
+   'A catalogue of international shoe brands, built with Laravel 11.
+
+## Features
+
+- An admin panel to add, edit, and delete products with their photo, price, and brand.
+- Photos are removed from storage along with their product, and the old photo stays when an edit does not replace it.
+- Each product links to a brands table through a database relation.',
+   'Katalog sepatu dari berbagai merek internasional, dibuat dengan Laravel 11.
+
+## Fitur
+
+- Panel admin untuk menambah, mengubah, dan menghapus produk beserta foto, harga, dan mereknya.
+- Foto ikut terhapus dari penyimpanan saat produknya dihapus, dan foto lama tetap dipakai kalau tidak diganti saat edit.
+- Setiap produk terhubung ke tabel merek lewat relasi database.',
+   NULL, 'https://github.com/hadiprasetiyo/SneaksAvenue', 0, 4, '2024-06-01T00:00:00Z'),
+  (5, 'draft-project',
    'Unpublished draft', 'Draft belum terbit',
    'This project must not appear anywhere on the public site.', 'Proyek ini tidak boleh muncul di situs publik.',
-   '', '', NULL, NULL, 0, 3, NULL);
+   '', '', NULL, NULL, 0, 5, NULL);
 
 INSERT INTO project_skill (project_id, skill_id) VALUES
-  (1, 3), (1, 6), (1, 7), (2, 2), (2, 7), (2, 1);
+  (1, 3), (1, 6), (1, 13), (2, 3), (2, 6), (2, 14), (2, 7), (3, 4), (3, 2), (3, 11), (3, 12), (3, 15), (3, 16), (4, 1), (4, 3), (4, 6);
