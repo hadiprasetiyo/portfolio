@@ -181,7 +181,8 @@ const patterns: Pattern[] = [
     name: 'TAURUS',
     stars: [[-6, 14], [-50, -34], [48, -26], [-50, 18], [18, 4], [-6, -8], [36, 22], [55, -21], [42, -20], [52, -33]],
     lines: [[4, 5], [5, 1], [4, 0], [0, 3], [4, 6]],
-    order: [0, 1, 2, 3, 4, 6, 5],
+    // bintang 4 di lekuk V terlalu dekat label Aldebaran, jadi diberi nama paling akhir
+    order: [0, 1, 2, 3, 6, 5, 4],
   },
   // sabit Regulus sampai Rasalas, badan sampai ekor Denebola
   {

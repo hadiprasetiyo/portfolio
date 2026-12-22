@@ -5,18 +5,18 @@
   "backToTop": "kembali ke atas",
   "nav": {
     "about": "Tentang",
-    "projects": "Karya",
+    "projects": "Proyek",
     "skills": "Keahlian",
-    "experience": "Perjalanan",
+    "experience": "Pengalaman",
     "contact": "Kontak",
     "cv": "CV",
     "index": "Indeks",
     "close": "Tutup",
     "details": {
       "about": "Siapa saya",
-      "projects": "Proyek di orbitnya",
-      "skills": "Keahlian sebagai rasi bintang",
-      "experience": "Pengalaman menurut fase bulan",
+      "projects": "Proyek yang pernah saya buat",
+      "skills": "Teknologi yang saya pakai",
+      "experience": "Pengalaman kerja dan pendidikan",
       "contact": "Kirim pesan"
     },
     "motto": "MELALUI KESULITAN MENUJU BINTANG",
@@ -25,26 +25,26 @@
   "hero": {
     "viewCv": "Lihat CV",
     "getInTouch": "Hubungi saya",
-    "role": "Web Developer",
+    "role": "Full Stack Web Developer",
     "field": "Sistem Informasi",
-    "observing": "Mengamati Sgr A* · 26.000 tahun cahaya",
-    "hint": "Arahkan kursor ke cakrawala",
+    "observing": "Gerhana total",
+    "hint": "Gerakkan kursor untuk menjelajah",
     "inclination": "Inklinasi",
     "azimuth": "Azimut",
     "localTime": "Waktu lokal",
-    "coordinates": "6,21° LS · 106,85° BT",
+    "coordinates": "6,29° LS · 107,15° BT",
     "stories": [
       [
-        "01 · Struktur",
-        "Setiap sistem dimulai dari skema yang <em>kokoh</em>."
+        "01 · Database",
+        "Semua dimulai dari database yang <em>tertata</em>."
       ],
       [
-        "02 · Kecepatan",
-        "Query yang menjawab sebelum kamu <em>berkedip</em>."
+        "02 · REST API",
+        "API yang <em>mudah</em> dipahami developer lain."
       ],
       [
-        "03 · Tenang",
-        "Antarmuka yang tahu kapan harus <em>menepi</em>."
+        "03 · Antarmuka",
+        "Tampilan yang langsung <em>dimengerti</em> pengguna."
       ]
     ]
   },
@@ -73,7 +73,7 @@
     "stack": "Stack"
   },
   "certification": {
-    "title": "Kredensial, <em>bersegel</em>",
+    "title": "Sertifikat <em>keahlian</em>",
     "issuedBy": "Diterbitkan oleh",
     "verify": "Verifikasi"
   },
@@ -87,7 +87,7 @@
     "empty": "CV sedang diperbarui. Silakan cek lagi nanti, atau hubungi saya untuk salinannya."
   },
   "contact": {
-    "intro": "Punya lowongan atau proyek? Buka amplopnya, tulis pesanmu, dan saya akan membalas ke email kamu.",
+    "intro": "Punya lowongan atau proyek? Buka amplopnya, tulis pesanmu, nanti saya balas lewat email.",
     "name": "Nama",
     "email": "Email",
     "message": "Pesan",
@@ -119,34 +119,34 @@
     "builtWith": "Dibangun dengan Astro dan Cloudflare Workers."
   },
   "meta": {
-    "homeDescription": "Portofolio web developer yang fokus pada aplikasi sarat data."
+    "homeDescription": "Portofolio pribadi web developer: proyek, keahlian, pengalaman, dan kontak."
   },
   "about": {
     "chapter": "Tentang",
-    "plate": "Pelat I · Transit",
+    "plate": "Potret diri",
     "projects": "Proyek selesai",
-    "years": "Tahun berkarya",
-    "skills": "Alat dalam kit"
+    "certificates": "Sertifikat",
+    "skills": "Teknologi"
   },
   "work": {
-    "chapter": "Karya pilihan",
-    "hint": "Klik planet untuk membawanya ke depan",
+    "chapter": "Proyek pilihan",
+    "hint": "Klik planet untuk melihat proyeknya",
     "show": "Tampilkan proyek"
   },
   "toolkit": {
     "chapter": "Keahlian",
-    "title": "Instrumen <em>kerja</em>",
-    "intro": "Rasi-rasi alat kerja di langit yang berputar. Klik salah satu, di peta atau di daftar, dan langit berputar membawanya ke atas."
+    "title": "Teknologi yang <em>saya pakai</em>",
+    "intro": "Bahasa pemrograman, framework, database, dan tools yang saya pakai sehari-hari. Klik salah satu di peta atau daftar untuk menyorotnya."
   },
   "journey": {
-    "chapter": "Perjalanan",
-    "title": "Fase, <em>membesar</em>",
-    "intro": "Setiap langkah menerangi bulan sedikit lagi. Scroll dan lihat ia penuh.",
+    "chapter": "Pengalaman",
+    "title": "Pengalaman & <em>pendidikan</em>",
+    "intro": "Jejak saya belajar dan bekerja, dari bangku kuliah sampai sekarang.",
     "nextYear": "Berikut",
     "nextPeriod": "Bab berikutnya",
-    "nextTitle": "Timmu",
-    "nextOrg": "Backend atau full-stack, tempat data jadi penting",
-    "nextDescription": "Fase ketika pekerjaan sepenuhnya terang. Kalau timmu butuh orang yang senang membaca query plan, inilah orangnya.",
+    "nextTitle": "Bergabung dengan timmu",
+    "nextOrg": "Posisi full-stack atau backend",
+    "nextDescription": "Saya sedang mencari posisi full-stack atau backend web developer. Kalau timmu sedang membuka lowongan, kabari saya.",
     "phases": {
       "crescent": "Sabit awal",
       "quarter": "Kuartal pertama",
@@ -156,7 +156,7 @@
   },
   "contactSection": {
     "chapter": "Kontak",
-    "title": "Kirim <em>email</em>",
+    "title": "Mari <em>bekerja sama</em>",
     "steps": [
       "Buka amplop, lalu tulis pesanmu",
       "Klik kirim, pesanmu langsung sampai ke saya",
