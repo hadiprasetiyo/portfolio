@@ -40,7 +40,7 @@
       ],
       [
         "02 · REST API",
-        "APIs other developers <em>enjoy</em> using."
+        "APIs other developers find <em>easy</em> to use."
       ],
       [
         "03 · Interface",
@@ -87,7 +87,7 @@
     "empty": "The CV is being updated. Please check back soon, or get in touch for a copy."
   },
   "contact": {
-    "intro": "Have a role or a project in mind? Open the envelope, write your message, and I will reply to your email.",
+    "intro": "Have a role or a project in mind? Open the envelope, write your message, and I will get back to you by email.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
@@ -126,7 +126,7 @@
     "plate": "Portrait",
     "projects": "Projects shipped",
     "certificates": "Certificates",
-    "skills": "Technologies used"
+    "skills": "Technologies"
   },
   "work": {
     "chapter": "Selected projects",
@@ -136,12 +136,12 @@
   "toolkit": {
     "chapter": "Skills",
     "title": "Tools I <em>work with</em>",
-    "intro": "Languages, frameworks, databases, and tools I use day to day. Click one, on the chart or in the list, to highlight it."
+    "intro": "Languages, frameworks, databases, and tools I use day to day. Click one on the chart or in the list to highlight it."
   },
   "journey": {
     "chapter": "Experience",
     "title": "Experience & <em>education</em>",
-    "intro": "My path through study and work, from university to today.",
+    "intro": "Where I have studied and worked, from university to today.",
     "nextYear": "Next",
     "nextPeriod": "Next chapter",
     "nextTitle": "Joining your team",

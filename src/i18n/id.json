@@ -40,7 +40,7 @@
       ],
       [
         "02 · REST API",
-        "API yang <em>enak</em> dipakai developer lain."
+        "API yang <em>mudah</em> dipahami developer lain."
       ],
       [
         "03 · Antarmuka",
@@ -87,7 +87,7 @@
     "empty": "CV sedang diperbarui. Silakan cek lagi nanti, atau hubungi saya untuk salinannya."
   },
   "contact": {
-    "intro": "Punya lowongan atau proyek? Buka amplopnya, tulis pesanmu, dan saya akan membalas ke email kamu.",
+    "intro": "Punya lowongan atau proyek? Buka amplopnya, tulis pesanmu, nanti saya balas lewat email.",
     "name": "Nama",
     "email": "Email",
     "message": "Pesan",
@@ -126,7 +126,7 @@
     "plate": "Potret diri",
     "projects": "Proyek selesai",
     "certificates": "Sertifikat",
-    "skills": "Teknologi dikuasai"
+    "skills": "Teknologi"
   },
   "work": {
     "chapter": "Proyek pilihan",
@@ -136,17 +136,17 @@
   "toolkit": {
     "chapter": "Keahlian",
     "title": "Teknologi yang <em>saya pakai</em>",
-    "intro": "Bahasa pemrograman, framework, database, dan tools yang saya pakai sehari-hari. Klik salah satu, di peta atau di daftar, untuk menyorotnya."
+    "intro": "Bahasa pemrograman, framework, database, dan tools yang saya pakai sehari-hari. Klik salah satu di peta atau daftar untuk menyorotnya."
   },
   "journey": {
     "chapter": "Pengalaman",
     "title": "Pengalaman & <em>pendidikan</em>",
-    "intro": "Perjalanan belajar dan bekerja saya, dari bangku kuliah sampai hari ini.",
+    "intro": "Jejak saya belajar dan bekerja, dari bangku kuliah sampai sekarang.",
     "nextYear": "Berikut",
     "nextPeriod": "Bab berikutnya",
     "nextTitle": "Bergabung dengan timmu",
     "nextOrg": "Posisi full-stack atau backend",
-    "nextDescription": "Saya terbuka untuk posisi full-stack atau backend web developer. Kalau timmu sedang mencari, mari bicara.",
+    "nextDescription": "Saya sedang mencari posisi full-stack atau backend web developer. Kalau timmu sedang membuka lowongan, kabari saya.",
     "phases": {
       "crescent": "Sabit awal",
       "quarter": "Kuartal pertama",
