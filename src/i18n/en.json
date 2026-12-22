@@ -93,7 +93,7 @@
     "message": "Message",
     "send": "Send email",
     "sending": "Sending",
-    "sent": "Message sent. I usually reply within two days.",
+    "sent": "Message sent. I will reply by email.",
     "failed": "Message not sent. Check your connection and try again.",
     "invalid": "Please check the highlighted fields.",
     "errors": {
@@ -112,7 +112,7 @@
     "open": "Open & write a message",
     "sentLabel": "Sent",
     "sentTitle": "Your letter is on its way",
-    "sentBody": "Thank you, {name}. I will reply to {email}, usually within two days.",
+    "sentBody": "Thank you, {name}. My reply will go to {email}.",
     "again": "Write another letter"
   },
   "footer": {
@@ -160,7 +160,7 @@
     "steps": [
       "Open the envelope and write your message",
       "Hit send and it reaches me right away",
-      "I reply to your email, usually within two days"
+      "My reply lands in your inbox"
     ]
   },
   "sound": {

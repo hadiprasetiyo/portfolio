@@ -93,7 +93,7 @@
     "message": "Pesan",
     "send": "Kirim email",
     "sending": "Mengirim",
-    "sent": "Pesan terkirim. Biasanya saya membalas dalam dua hari.",
+    "sent": "Pesan terkirim. Saya akan membalas lewat email.",
     "failed": "Pesan belum terkirim. Periksa koneksi lalu coba lagi.",
     "invalid": "Periksa kembali kolom yang ditandai.",
     "errors": {
@@ -112,7 +112,7 @@
     "open": "Buka amplop & tulis pesan",
     "sentLabel": "Terkirim",
     "sentTitle": "Suratmu sedang terbang",
-    "sentBody": "Terima kasih, {name}. Saya akan membalas ke {email}, biasanya dalam dua hari.",
+    "sentBody": "Terima kasih, {name}. Balasan saya akan dikirim ke {email}.",
     "again": "Tulis surat lain"
   },
   "footer": {
@@ -160,7 +160,7 @@
     "steps": [
       "Buka amplop, lalu tulis pesanmu",
       "Klik kirim, pesanmu langsung sampai ke saya",
-      "Saya balas ke email kamu, biasanya dalam dua hari"
+      "Balasan saya masuk ke email kamu"
     ]
   },
   "sound": {

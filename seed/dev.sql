@@ -8,7 +8,7 @@ INSERT INTO profile (id, full_name, headline_en, headline_id, bio_en, bio_id, lo
   'Membangun aplikasi web dan REST API, dari database sampai tampilan.',
   'I''m Hadi, a Full Stack Web Developer and Information Systems graduate from Universitas Mulawarman. I build web apps and *REST APIs* with Laravel, PHP, JavaScript, and MySQL, from database design to interfaces that are easy to use. Through the MSIB program, I have also led a team as Project Manager.',
   'Saya Hadi, Full Stack Web Developer lulusan Sistem Informasi Universitas Mulawarman. Saya membangun aplikasi web dan *REST API* dengan Laravel, PHP, JavaScript, dan MySQL, dari rancangan database sampai tampilan yang nyaman dipakai. Lewat program MSIB, saya juga pernah memimpin tim sebagai Project Manager.',
-  'Cikarang, Bekasi',
+  'Bekasi',
   'hadiiyok01@gmail.com',
   'https://github.com/hadiprasetiyo',
   'https://www.linkedin.com/in/hadiprasetiyo'
